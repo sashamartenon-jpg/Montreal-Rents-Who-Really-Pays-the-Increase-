@@ -3,12 +3,28 @@
 **La question : à Montréal, qui paie vraiment la hausse des loyers ?**
 Réponse courte : ceux qui déménagent. Au 2ᵉ trimestre 2026, un 2 chambres affiché coûte 460 $ de plus par mois que le loyer payé par les locataires déjà en place.
 
-**Site :** `https://montreal-rent-gap.pages.dev` · Projet d'intelligence d'affaires
+**Site :** [montreal-rent-gap.pages.dev](https://montreal-rent-gap.pages.dev) · **Rapport Power BI :** [PDF, 5 pages](powerbi/montreal-rent-gap-powerbi.pdf) · Projet personnel d'intelligence d'affaires, réalisé avec l'aide d'un assistant IA.
+
+## Rapport Power BI
+
+Mon premier rapport Power BI (Power BI Service, décembre 2026), en anglais : 5 pages interactives construites sur les mêmes données publiques.
+
+![Page 1 du rapport Power BI](powerbi/1-who-pays.png)
+
+| Page | Ce qu'elle montre |
+|---|---|
+| [1. Who pays](powerbi/1-who-pays.png) | Un nouveau bail coûte 460 $ de plus par mois (+33,8 %) que le loyer des locataires en place |
+| [2. Is the gap closing?](powerbi/2-gap-closing.png) | L'écart a baissé de 58,7 % à 33,8 % en un an ; cliquer une ville met à jour la courbe |
+| [3. Move or stay?](powerbi/3-move-or-stay.png) | Calculateur : coût annuel d'un déménagement selon son loyer actuel |
+| [4. 34 years](powerbi/4-34-years.png) | Loyer nominal et loyer réel depuis 1992, par type de logement |
+| [5. Cities & provinces](powerbi/5-cities-provinces.png) | Montréal face aux autres grandes villes ; loyers et inflation par province |
+
+Ce que j'y ai pratiqué : nettoyage dans Power Query, modèle de données en étoile (tables de faits et de dimensions), mesures DAX, segments et interactions entre visuels.
 
 ## Constats
 
 1. **Depuis 2019, la hausse a changé de régime.** Après inflation, le loyer moyen d'un 2 chambres a monté de 27 % de 2019 à 2025, contre 14 % de 1992 à 2019. Un test de Chow, calculé pour chaque année de 1997 à 2021, place la rupture en 2019. La p-value classique vaut 6 × 10⁻¹⁰. Corrigée par 20 000 simulations, qui tiennent compte de l'autocorrélation et de la recherche de l'année, elle vaut 0,037.
-2. **Montréal a connu la plus forte hausse des six grandes villes depuis 2019** (+57 %). Elle n'est plus la moins chère : Québec l'est depuis 2020.
+2. **Montréal a connu la plus forte hausse des six grandes villes depuis 2019** (+57 %). Elle n'est plus la moins chère : Québec l'est depuis 2022 (et l'était déjà en 2020).
 3. **Déménager coûte cher.** En 2025, la SCHL mesure une hausse de 17,2 % pour un logement reloué, contre 6,0 % pour un locataire en place. Au 2ᵉ trimestre 2026, l'écart entre le loyer affiché et le loyer payé atteint 460 $ par mois à Montréal (+34 %). C'est le 4ᵉ plus fort en pourcentage des 16 régions où les deux loyers sont publiés (5ᵉ en dollars).
 4. **La moitié de la hausse brute de 2025 (14,5 %) vient de la composition du parc.** Sur les mêmes logements, la hausse est de 7,2 %.
 5. **Le Québec est la province où l'IPC du loyer a le plus monté en 2025** (+7,8 %). Sur 2019-2025, il n'est que 4ᵉ.
@@ -46,6 +62,7 @@ sql/             12 requêtes commentées (SQLite) ; sql/en/ : la version anglai
 sql/sqlserver/   rents_database_sqlserver.sql puis rents_queries_sqlserver.sql (T-SQL) · sql/postgres/ : les deux mêmes fichiers pour PostgreSQL
 src/             fetch_statcan · pipeline · build_db · sqlserver · postgres · modeles · build_excel (+ geo) · render_excel · build_site (+ rupture)
 src/pages/       pages Carte, Excel, SQL ; code commun et animations
+powerbi/         rapport Power BI : PDF de 5 pages et captures
 docs/            site publié ; assets/ contient les fichiers téléchargeables (classeurs Excel, scripts SQL et requêtes par moteur) et loyers.sqlite, lue par la console SQL de la page
 ```
 
